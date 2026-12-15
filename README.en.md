@@ -8,6 +8,16 @@ PowerMood shows battery power, charge and estimated time in the macOS menu bar. 
 
 The examples use simulated data. A positive reading means power is flowing into the battery. A negative reading means the battery is supplying power. Adapter rating describes capacity. Input measures power entering the Mac. A dash means the reading is unavailable.
 
+## Download and compatibility
+
+[Download PowerMood 2.4.0 (DMG)](https://github.com/uinipan/PowerMood/releases/download/v2.4.0/PowerMood-2.4.0-universal.dmg) · [Installation and checksum](https://github.com/uinipan/PowerMood/releases/tag/v2.4.0)
+
+**macOS 12 is the minimum deployment target.** The download includes Apple silicon and Intel builds. We ran the self-tests on Apple silicon. We haven’t verified the app on Intel hardware or every macOS version. Battery data varies by Mac model and OS version. A dash (`—`) can mean the system doesn’t expose that reading.
+
+Still stuck? Give your AI agent the [source code](https://github.com/uinipan/PowerMood) and try this prompt 😄 Replace the brackets with your details.
+
+> I’m using PowerMood on [macOS version] with [chip model]. I’m seeing [specific problem]. Check whether this is an OS limitation, missing hardware data or a compatibility bug. If the code needs a fix, make the smallest local change, run `./build.sh --test` and explain how to verify it. Don’t upload logs or personal information.
+
 ## Build and run
 
 Use macOS 12 or later with Xcode Command Line Tools and a logged-in desktop session.

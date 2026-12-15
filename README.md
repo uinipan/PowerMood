@@ -8,6 +8,16 @@ macOS 12+ 原生菜单栏电池与电源监控工具。使用 AppKit、IOKit，�
 
 以上为模拟数据。点开菜单后按 ⌘R 立即刷新，按 ⌘E 查看应用资源占用。应用跟随系统首选语言，中文以外默认使用英文。
 
+## 下载与兼容性
+
+[下载 PowerMood 2.4.0（DMG）](https://github.com/uinipan/PowerMood/releases/download/v2.4.0/PowerMood-2.4.0-universal.dmg) · [安装说明与校验值](https://github.com/uinipan/PowerMood/releases/tag/v2.4.0)
+
+**macOS 12 是最低构建目标。** 安装包包含 Apple Silicon 和 Intel 两种架构。我们在 Apple Silicon 上跑过自测，尚未在 Intel 真机或所有 macOS 版本上验证。不同机型和系统能提供的电池数据也有差异。如果某项显示为 `—`，可能是系统没有提供这项读数。
+
+实在搞不定？也可以把 [源码](https://github.com/uinipan/PowerMood) 交给你的 AI Agent 试试 😄 复制下面这段，把括号里的内容换成你的情况即可。
+
+> 我在 [macOS 版本]、[芯片型号] 上使用 PowerMood，遇到了 [具体问题]。请先判断是系统限制、硬件缺少数据，还是代码兼容性问题。如果需要改代码，请在本地做最小修改，运行 `./build.sh --test`，告诉我如何验证。不要上传日志或个人信息。
+
 ## 构建与运行
 
 需要 Xcode Command Line Tools 和已登录的 macOS 图形会话。
