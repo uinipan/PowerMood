@@ -1,0 +1,20 @@
+name: macOS
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build both architectures and test Chinese and English
+        run: ./build.sh --universal --test
+      - name: Verify app and render sample data
+        run: |
+          app=build/PowerMood.app
+          codesign --verify --strict "$app"
+          "$app/Contents/MacOS/PowerMood" --ui-preview --en
+          test -s build/previews/energy-expanded-light.png
