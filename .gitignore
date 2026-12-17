@@ -1,0 +1,10 @@
+/*
+!/.gitignore
+!/README.md
+!/Info.plist
+!/main.swift
+!/EnergyCheck.swift
+!/build.sh
+!/assets/
+/assets/*
+!/assets/AppIcon.icns
