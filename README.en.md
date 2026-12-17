@@ -31,6 +31,9 @@ Omit `--universal` for a native-only build. The universal build contains arm64 a
 
 ## Using PowerMood
 
+> [!TIP]
+> To move PowerMood to the right side of the menu bar, hold **⌘ Command** and drag PowerMood into place. Release the mouse button first, then the key. Fixed items such as the clock may limit how far right you can drag it.
+
 - Click the menu bar item. Press ⌘R to refresh or ⌘E to open Energy check. Press ⌘R in that window for a new three-second sample.
 - In Settings, toggle power and percentage independently, choose emoji or a color dot, and set battery thresholds. The defaults are 20% and 80%. Choose 2, 5 or 10 seconds in Auto-refresh on the main panel or in Settings → Advanced. After two automatic samples the panel shows their measured time gap. Manual refreshes are excluded. System scheduling can affect timing.
 - Battery trends retains up to five minutes of samples and session peaks. Clear history there. Time estimates require at least three recent samples with enough current.
