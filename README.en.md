@@ -1,4 +1,4 @@
-# PowerMood 2.4.0
+# PowerMood 2.4.1
 
 [简体中文](README.md) · English · [MIT](LICENSE)
 
@@ -10,7 +10,7 @@ The examples use simulated data. A positive reading means power is flowing into 
 
 ## Download and compatibility
 
-[Download PowerMood 2.4.0 (DMG)](https://github.com/uinipan/PowerMood/releases/download/v2.4.0/PowerMood-2.4.0-universal.dmg) · [Installation and checksum](https://github.com/uinipan/PowerMood/releases/tag/v2.4.0)
+[Download PowerMood 2.4.1 (DMG)](https://github.com/uinipan/PowerMood/releases/download/v2.4.1/PowerMood-2.4.1-universal.dmg) · [Installation and checksum](https://github.com/uinipan/PowerMood/releases/tag/v2.4.1)
 
 **macOS 12 is the minimum deployment target.** The download includes Apple silicon and Intel builds. We ran the self-tests on Apple silicon. We haven’t verified the app on Intel hardware or every macOS version. Battery data varies by Mac model and OS version. A dash (`—`) can mean the system doesn’t expose that reading.
 
@@ -32,7 +32,7 @@ Omit `--universal` for a native-only build. The universal build contains arm64 a
 ## Using PowerMood
 
 - Click the menu bar item. Press ⌘R to refresh or ⌘E to open Energy check. Press ⌘R in that window for a new three-second sample.
-- In Settings, toggle power and percentage independently, choose emoji or a color dot, and set battery thresholds. The defaults are 20% and 80%. Refresh intervals are 2, 5 and 10 seconds.
+- In Settings, toggle power and percentage independently, choose emoji or a color dot, and set battery thresholds. The defaults are 20% and 80%. Choose 2, 5 or 10 seconds in Auto-refresh on the main panel or in Settings → Advanced. After two automatic samples the panel shows their measured time gap. Manual refreshes are excluded. System scheduling can affect timing.
 - Battery trends retains up to five minutes of samples and session peaks. Clear history there. Time estimates require at least three recent samples with enough current.
 - Alerts warn after 30 seconds of sustained discharge on external power, after 10 seconds at 20% or below, or after two readings at 10% or below. Use Settings → Alerts to send a test.
 - The app follows your preferred language, using English if the first language is not Chinese. Launch the executable with `--en` or `--zh` to override.

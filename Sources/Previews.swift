@@ -39,12 +39,12 @@ func uiPreviews() throws {
         d.samples.removeAll()
         for offset in [10.0, 5.0, 0.0] { d.accept(power, date: now.addingTimeInterval(-offset)) }
         for (theme, appearanceName) in [("light", NSAppearance.Name.aqua), ("dark", NSAppearance.Name.darkAqua)] {
-            let canvas = NSView(frame: NSRect(x: 0, y: 0, width: 320, height: 267))
+            let canvas = NSView(frame: NSRect(x: 0, y: 0, width: 320, height: 323))
             let status = NSTextField(labelWithString: statusTitle(power, settings: StatusPreferences(), emoji: true, showPower: true, showPercentage: true, warning: name == "draining"))
-            status.frame = NSRect(x: 16, y: 228, width: 288, height: 23); status.font = .systemFont(ofSize: 14, weight: .medium)
+            status.frame = NSRect(x: 16, y: 284, width: 288, height: 23); status.font = .systemFont(ofSize: 14, weight: .medium)
             canvas.addSubview(status)
             let title = NSTextField(labelWithString: localized("PowerMood · 演示数据", "PowerMood · Sample data"))
-            title.frame = NSRect(x: 16, y: 203, width: 288, height: 18); title.font = .systemFont(ofSize: 11); title.textColor = .secondaryLabelColor
+            title.frame = NSRect(x: 16, y: 259, width: 288, height: 18); title.font = .systemFont(ofSize: 11); title.textColor = .secondaryLabelColor
             canvas.addSubview(title)
             d.summaryView.frame.origin = NSPoint(x: 0, y: 4); canvas.addSubview(d.summaryView)
             try exportPreview(canvas, to: directory.appendingPathComponent("\(name)-\(theme).png"), appearance: NSAppearance(named: appearanceName)!)

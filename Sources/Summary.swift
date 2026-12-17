@@ -20,6 +20,8 @@ extension AppDelegate {
         label("eta", NSRect(x: 16, y: 65, width: 288, height: 20), size: 12, secondary: true)
         label("input", NSRect(x: 16, y: 36, width: 288, height: 18), size: 12, secondary: true)
         label("adapter", NSRect(x: 16, y: 14, width: 288, height: 18), size: 12, secondary: true)
+        for view in summaryView.subviews { view.frame.origin.y += 56 }
+        buildTimingControls()
         summaryLabels["adapter"]?.toolTip = localized("当前电源向 Mac 报告的功率能力，不代表实时输出。", "Reported adapter capacity, not live output.")
         summaryLabels["input"]?.toolTip = localized("实际输入是整机输入；系统用电来自系统负载遥测。两者差值不严格等于电池充入功率。", "Input powers the entire Mac. Subtracting system load only approximates battery power.")
         summaryLabels["power"]?.toolTip = localized("电池电压 × 瞬时电流，表示电池实测充入或放出功率。", "Voltage × current at the battery.")

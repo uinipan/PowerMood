@@ -53,7 +53,7 @@ extension AppDelegate {
         let advanced = group(localized("高级", "Advanced"))
         let refresh = NSMenuItem(title: localized("刷新间隔", "Refresh interval"), action: nil, keyEquivalent: "")
         let refreshMenu = NSMenu(); refreshMenu.autoenablesItems = false
-        for seconds in [2, 5, 10] {
+        for seconds in Self.intervals {
             let row = action(localized("\(seconds) 秒", "\(seconds) seconds"), #selector(changeInterval(_:))); row.tag = seconds
             refreshMenu.addItem(row); intervalItems.append(row)
         }
@@ -102,6 +102,7 @@ extension AppDelegate {
         rows[key]?.attributedTitle = NSAttributedString(string: text, attributes: [.font: mono, .foregroundColor: color])
     }
     func syncSettings() {
+        updateTiming()
         intervalItems.forEach { $0.state = Double($0.tag) == interval ? .on : .off }
         rows["percentage"]?.state = showPercentage ? .on : .off
         rows["powerDisplay"]?.state = showPower ? .on : .off

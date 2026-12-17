@@ -68,6 +68,25 @@ func selfTest() {
     check(restored.interval == 5 && restored.showPercentage, "设置持久化")
     NSStatusBar.system.removeStatusItem(restored.item)
     check(d.item.menu === d.menu, "菜单已绑定")
+    d.busy = true  // Keep hardware reads out of the menu tests.
+    for seconds in [10, 2, 5] {
+        let index = AppDelegate.intervals.firstIndex(of: seconds)!
+        d.intervalPicker.selectedSegment = index
+        d.intervalPicker.sendAction(d.intervalPicker.action!, to: d)
+        check(d.timer?.timeInterval == Double(seconds) && prefs.integer(forKey: "refreshInterval") == seconds,
+              "切换刷新间隔并保存 \(seconds)")
+        check(d.intervalItems.filter { $0.state == .on }.map(\.tag) == [seconds] && d.measuredInterval == nil,
+              "菜单勾选和实测值重置")
+        d.recordAutomaticSample(100)
+        d.accept(nil, date: now)
+        d.recordAutomaticSample(100 + Double(seconds) + 0.1)
+        check(d.timingLabel.stringValue.contains("\(seconds).1"), "手动采样不影响自动间隔")
+    }
+    let ten = d.intervalItems.first { $0.tag == 10 }!
+    ten.menu!.performActionForItem(at: ten.menu!.index(of: ten))
+    check(d.intervalPicker.selectedSegment == 2 && d.timer?.timeInterval == 10, "高级菜单同步到主面板")
+    d.setInterval(5)
+    d.busy = false
     var custom = StatusPreferences()
     check(custom.level(79) == "🟡" && custom.level(80) == "🟢" && custom.level(20) == "🔴", "默认阈值边界：80% 起绿色")
     custom.low = 30; custom.high = 90; custom.lowText = "低"; custom.middleText = "🟠"; custom.highText = "充足"

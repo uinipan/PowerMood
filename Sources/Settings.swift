@@ -1,7 +1,9 @@
 import AppKit
 
 extension AppDelegate {
-    @objc func changeInterval(_ sender: NSMenuItem) { defaults.set(sender.tag, forKey: "refreshInterval"); startTimer(); syncSettings(); tick() }
+    @objc func changeInterval(_ sender: NSMenuItem) {
+        setInterval(sender.tag)
+    }
     @objc func togglePercentage() { defaults.set(!showPercentage, forKey: "showPercentage"); syncSettings(); render() }
     @objc func togglePower() { defaults.set(!showPower, forKey: "showPower"); syncSettings(); render() }
     @objc func changeIcon(_ sender: NSMenuItem) { defaults.set(sender.tag, forKey: "iconStyle"); syncSettings(); render() }
@@ -80,7 +82,7 @@ extension AppDelegate {
 
     @objc func clearHistory() { samples.removeAll(); maxCharge = 0; maxDischarge = 0; render() }
     @objc func about() {
-        let alert = NSAlert(); alert.messageText = "PowerMood 2.4.0"
+        let alert = NSAlert(); alert.messageText = "PowerMood 2.4.1"
         alert.informativeText = localized("电池与电源监控\n\n协商功率是电源档位的能力，实际输入来自系统遥测。电池功率正值为充电、负值为放电。\n健康度 = 满充容量 ÷ 设计容量，优先使用 NominalChargeCapacity。\n时间按近期平均电流估算，会受负载、温度和充电末段影响。", "Battery and power monitor\n\nAdapter rating is capacity, input is measured. Positive battery power means charging. Health compares full and design capacity. Time estimates vary with load and temperature.")
         alert.runModal()
     }

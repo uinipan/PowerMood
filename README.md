@@ -1,4 +1,4 @@
-# PowerMood 2.4.0
+# PowerMood 2.4.1
 
 简体中文 · [English](README.en.md) · [MIT](LICENSE)
 
@@ -10,7 +10,7 @@ macOS 12+ 原生菜单栏电池与电源监控工具。使用 AppKit、IOKit，�
 
 ## 下载与兼容性
 
-[下载 PowerMood 2.4.0（DMG）](https://github.com/uinipan/PowerMood/releases/download/v2.4.0/PowerMood-2.4.0-universal.dmg) · [安装说明与校验值](https://github.com/uinipan/PowerMood/releases/tag/v2.4.0)
+[下载 PowerMood 2.4.1（DMG）](https://github.com/uinipan/PowerMood/releases/download/v2.4.1/PowerMood-2.4.1-universal.dmg) · [安装说明与校验值](https://github.com/uinipan/PowerMood/releases/tag/v2.4.1)
 
 **macOS 12 是最低构建目标。** 安装包包含 Apple Silicon 和 Intel 两种架构。我们在 Apple Silicon 上跑过自测，尚未在 Intel 真机或所有 macOS 版本上验证。不同机型和系统能提供的电池数据也有差异。如果某项显示为 `—`，可能是系统没有提供这项读数。
 
@@ -84,7 +84,7 @@ CPU 100% 约占满一个核心，多核可超过 100%。这些是耗电排查线
 
 接电掉电提醒仍依据电池实测负功率：通常持续 30 秒，≤20% 持续 10 秒，≤10% 连续两次采样。在「设置 → 提醒」中管理权限、开关和测试通知。
 
-在「高级」选择 2、5 或 10 秒刷新间隔。在「电池充放电趋势」清空记录。登录启动指向当前运行位置，下一次登录生效，请先安装到固定位置再开启。偏好使用 `org.powermood.PowerMood`，LaunchAgent 为 `~/Library/LaunchAgents/org.powermood.PowerMood.login.plist`。
+在主面板的「自动刷新」选择 2、5 或 10 秒，也可在「设置 → 高级」切换。两次自动采样后会显示实测间隔，手动刷新不计入。系统调度可能使间隔略有波动。在「电池充放电趋势」清空记录。登录启动指向当前运行位置，下一次登录生效，请先安装到固定位置再开启。偏好使用 `org.powermood.PowerMood`，LaunchAgent 为 `~/Library/LaunchAgents/org.powermood.PowerMood.login.plist`。
 
 ## 验证与预览
 

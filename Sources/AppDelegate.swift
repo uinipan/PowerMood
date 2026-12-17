@@ -20,10 +20,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     var maxCharge = 0.0; var maxDischarge = 0.0
     var rows: [String: NSMenuItem] = [:]
     var summaryLabels: [String: NSTextField] = [:]
-    let summaryView = NSView(frame: NSRect(x: 0, y: 0, width: 320, height: 194))
+    let summaryView = NSView(frame: NSRect(x: 0, y: 0, width: 320, height: 250))
     let chargeBar = NSProgressIndicator(frame: NSRect(x: 16, y: 103, width: 288, height: 8))
     var intervalItems: [NSMenuItem] = []; var iconItems: [NSMenuItem] = []; var presetItems: [NSMenuItem] = []
-    var interval: Double { let n = defaults.double(forKey: "refreshInterval"); return [2.0, 5.0, 10.0].contains(n) ? n : 2 }
+    static let intervals = [2, 5, 10]
+    let intervalPicker = NSSegmentedControl()
+    let timingLabel = NSTextField(labelWithString: "")
+    var previousAutomaticSample: TimeInterval?
+    var measuredInterval: TimeInterval?
+    var interval: Double {
+        let value = defaults.double(forKey: "refreshInterval")
+        return Self.intervals.contains { Double($0) == value } ? value : 2
+    }
     var showPercentage: Bool { defaults.bool(forKey: "showPercentage") }
     var showPower: Bool { defaults.object(forKey: "showPower") as? Bool ?? true }
     var emojiIcon: Bool { defaults.object(forKey: "iconStyle") == nil || defaults.integer(forKey: "iconStyle") == 1 }
@@ -52,22 +60,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     }
     func startTimer() {
         timer?.invalidate()
-        let t = Timer(timeInterval: interval, repeats: true) { [weak self] _ in self?.tick() }
+        previousAutomaticSample = nil
+        measuredInterval = nil
+        updateTiming()
+        let t = Timer(fire: Date().addingTimeInterval(interval), interval: interval, repeats: true) { [weak self] _ in
+            self?.tick(automatic: true)
+        }
         t.tolerance = interval * 0.1
         RunLoop.main.add(t, forMode: .common); timer = t
     }
-    @objc func sleepNow() { sleeping = true; drainMonitor.resetContinuity(); generation += 1; timer?.invalidate() }
+    @objc func sleepNow() { sleeping = true; drainMonitor.resetContinuity(); generation += 1; timer?.invalidate(); timer = nil }
     @objc func wakeNow() { sleeping = false; drainMonitor.resetContinuity(); generation += 1; samples.removeAll(); startTimer(); tick() }
     @objc func refresh() { tick() }
-    func tick() {
+    func tick(automatic: Bool = false) {
         guard !busy && !sleeping else { return }
         busy = true; let version = generation
         worker.async { [weak self] in
             let power = readPower(); let date = Date()
+            let uptime = ProcessInfo.processInfo.systemUptime
             DispatchQueue.main.async {
                 guard let self = self else { return }
                 self.busy = false
                 guard version == self.generation && !self.sleeping else { if !self.sleeping { self.tick() }; return }
+                if automatic {
+                    self.recordAutomaticSample(uptime)
+                }
                 self.accept(power, date: date)
             }
         }
